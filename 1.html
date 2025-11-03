@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phard Gaming Elite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 100, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 15s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(120, 0, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 3em;
+            background: linear-gradient(45deg, #00f5ff, #7800ff, #ff0080);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            text-shadow: 0 0 30px rgba(120, 0, 255, 0.5);
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #00f5ff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            background: linear-gradient(45deg, rgba(120, 0, 255, 0.2), rgba(0, 245, 255, 0.2));
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 245, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        nav a:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        nav a:hover {
+            border-color: #00f5ff;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        nav a span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7800ff, transparent);
+        }
+
+        h2 {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #00f5ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            animation: slideInDown 0.8s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #00f5ff, #ff0080);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: rgba(20, 25, 50, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 50px rgba(120, 0, 255, 0.2);
+            border: 1px solid rgba(120, 0, 255, 0.3);
+        }
+
+        #about p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #b8c5d6;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(120, 0, 255, 0.1), rgba(0, 245, 255, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(120, 0, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .card:hover::before {
+            top: -60%;
+            left: -60%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(120, 0, 255, 0.4);
+            border-color: #00f5ff;
+        }
+
+        .card h3 {
+            font-size: 2em;
+            color: #00f5ff;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card p {
+            color: #b8c5d6;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Services Section */
+        #services {
+            background: rgba(15, 20, 40, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-item {
+            background: linear-gradient(135deg, rgba(120, 0, 255, 0.15), rgba(255, 0, 128, 0.15));
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Game Card Specific Styles */
+        .game-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .game-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(10, 14, 39, 0.9), transparent);
+        }
+
+        .game-card h3,
+        .game-card p {
+            padding: 0 30px;
+        }
+
+        .game-card h3 {
+            padding-top: 20px;
+        }
+
+        .game-card p {
+            padding-bottom: 30px;
+        }
+
+        .game-card:hover .game-image {
+            transform: scale(1.1);
+        }
+
+        .service-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #7800ff, #ff0080);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-item:hover {
+            border-color: #ff0080;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 0, 128, 0.3);
+        }
+
+        .service-item h3 {
+            color: #ff0080;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .service-item p {
+            color: #b8c5d6;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        #gallery {
+            padding: 80px 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid rgba(120, 0, 255, 0.3);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(120, 0, 255, 0.4), rgba(255, 0, 128, 0.4));
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(120, 0, 255, 0.6);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: rgba(20, 25, 50, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            border: 1px solid rgba(120, 0, 255, 0.3);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-info p {
+            font-size: 1.2em;
+            color: #b8c5d6;
+            margin: 20px 0;
+        }
+
+        .contact-info a {
+            color: #00f5ff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #00f5ff;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .contact-info a:hover {
+            background: #00f5ff;
+            color: #0a0e27;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            background: rgba(30, 35, 60, 0.8);
+            border: 2px solid rgba(120, 0, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #00f5ff;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #7800ff, #ff0080);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .contact-form button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .contact-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(120, 0, 255, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid rgba(120, 0, 255, 0.3);
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #b8c5d6;
+            font-size: 1.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .game-image {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> NANDASE GAMING HUB</h1>
+    <nav>
+        <a href="home.html"><span>Home</span></a>
+        <a href="about.html"><span>About</span></a>
+        <a href="services.html"><span>Games</span></a>
+        <a href="gallery.html"><span>Gallery</span></a>
+        <a href="contact.html"><span>Contact</span></a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        Welcome to Nandase Gaming Hub, where passion meets competition. We are a premier gaming community dedicated to bringing together players from all skill levels. We provide the platform tournaments and community support to elevate your gaming experience to legendary status.
+    </p>
+    
+    <div class="mission-vision">
+        <div class="card">
+            <h3>🎯 Mission</h3>
+            <p>
+                To create an inclusive gaming ecosystem where players can compete, learn, and grow together. We strive to foster a community built on respect, skill development, and the pure joy of gaming.
+            </p>
+        </div>
+        
+        <div class="card">
+            <h3>🚀 Vision</h3>
+            <p>
+                To become the leading gaming hub in the region, recognized for our cutting-edge tournaments, professional coaching programs, and commitment to nurturing the next generation of esports champions.
+            </p>
+        </div>
+    </div>
+</section>
+    
+<section id="services">
+    <h2>Our Games & Services</h2>
+    <div class="services-grid">
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('pes.jpg');"></div>
+            <h3>⚽ PES (Pro Evolution Soccer)</h3>
+            <p>Experience the ultimate football simulation. Master realistic gameplay, build your dream team, and compete in intense matches.</p>
+        </div>
+        
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('nfs.jpg');"></div>
+            <h3>🏎️ Need for Speed</h3>
+            <p>High-octane street racing action. Customize exotic cars, outrun the police, and dominate the underground racing scene.</p>
+        </div>
+        
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('blur.jpg');"></div>
+            <h3>🏁 Blur</h3>
+            <p>Arcade racing meets power-ups. Real-world cars with explosive weaponry. Race, attack, and defend your way to victory.</p>
+        </div>
+        
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('motorcombat.jpg');"></div>
+            <h3>🏍️ Motorcombat Death Race</h3>
+            <p>Brutal motorcycle combat racing. Arm your bike with weapons, eliminate opponents, and survive the deadliest race on two wheels.</p>
+        </div>
+        
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('cod.jpg');"></div>
+            <h3>🎯 Call of Duty</h3>
+            <p>Intense FPS warfare. Team tactics, precision shooting, and strategic gameplay. Join the battle and prove your skills.</p>
+        </div>
+        
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('fifa.jpg');"></div>
+            <h3>⚽ FIFA</h3>
+            <p>The world's most popular football game. Authentic teams, realistic mechanics, and competitive tournaments await.</p>
+        </div>
+
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('fortnite.jpg');"></div>
+            <h3>🎮 Fortnite</h3>
+            <p>Battle Royale phenomenon. Build, fight, and survive in 100-player battles. Drop in and be the last one standing.</p>
+        </div>
+
+        <div class="service-item game-card">
+            <div class="game-image" style="background-image: url('gta.jpg');"></div>
+            <h3>🌃 GTA V</h3>
+            <p>Open-world chaos and adventure. Heists, racing, combat, and endless possibilities in Los Santos.</p>
+        </div>
+        
+        <div class="service-item">
+            <h3>🏆 Esports Coaching</h3>
+            <p>Professional training from veteran players. Improve your mechanics, game sense, and competitive mindset.</p>
+        </div>
+        
+        <div class="service-item">
+            <h3>🎪 Gaming Events</h3>
+            <p>Regular LAN parties, tournaments, and community events. Connect with fellow gamers and win epic prizes.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <img src="AA.jpg" height="350" width="300">
+    <img src="CC.png" height="350" width="300">
+    <img src="EE.jpg" height="350" width="300">
+    <img src="DD.png" height="350" width="300">
+        
+    
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+        <img src="EE.jpg">
+        <p>Ready to level up? Get in touch with us!</p>
+        <p>WhatsApp: <a href="https://wa.me/0756579870">0700602536</a></p>
+    </div>
+    <form class="contact-form">
+        <input type="text" name="name" placeholder="Your Gamer Tag" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message (What games do you play?)" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>🎮 &copy; 2025 Nandase Gaming Hub. All Rights Reserved. Game On! 🏆</p>
+</footer>
+
+<script>
+    // Smooth scrolling
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Form submission
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Message sent! We\'ll get back to you soon, gamer!');
+        this.reset();
+    });
+
+    // Gallery item interaction
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', function() {
+            this.style.transform = 'scale(1.1) rotate(5deg)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+        });
+    });
+</script>
+
+</body>
+</html>
